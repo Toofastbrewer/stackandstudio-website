@@ -528,6 +528,8 @@ h1, h2, h3, h4 {
 .value-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: var(--accent); }
 .value-card p { color: var(--muted); margin: 0; }
 
+/* DORMANT: the invented team members were removed. Ready for real people with
+   real photos and real roles. Do not repopulate with placeholder names. */
 .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--step-3); }
 .team-card { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--step-2); }
 .team-card h4 { font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; margin-bottom: 2px; }
