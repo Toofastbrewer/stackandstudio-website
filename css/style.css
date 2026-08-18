@@ -274,7 +274,10 @@ h1, h2, h3, h4 {
 .stat h3 { font-size: 2.2rem; color: var(--accent); margin-bottom: 2px; }
 .stat span { font-size: 13px; color: var(--muted); }
 
-/* ---------- work: bento, mixed cell sizes ---------- */
+/* ---------- work: bento, mixed cell sizes ----------
+   DORMANT. The fabricated portfolio was removed, so nothing uses these right
+   now. Kept deliberately: drop real projects into a .work-grid and the layout
+   is already built. Do not repopulate with placeholder companies. */
 .work-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .work-card {
   position: relative; overflow: hidden;
@@ -372,7 +375,10 @@ h1, h2, h3, h4 {
 .offer-point strong { display: block; font-size: 15px; margin-bottom: 2px; }
 .offer-point span { color: var(--muted); font-size: 14px; }
 
-/* ---------- proof ---------- */
+/* ---------- proof ----------
+   DORMANT for the same reason. .quote-block is ready for a real attributed
+   testimonial (name, role, company, with permission); .clients-strip is ready
+   for real client marks. Both were removed for being invented. */
 /* kept for a future REAL testimonial: name, role, company, with permission.
    Do not reinstate an invented quote here. */
 .quote-block { max-width: 62ch; }
