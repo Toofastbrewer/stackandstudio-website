@@ -1,3 +1,9 @@
+# Internal design handoff notes. Deliberately NOT published:
+# this repo is public, and the doc records design lineage and working
+# notes that belong to the team, not to the website.
+# It is the source of truth for tokens, so keep it updated locally
+# whenever css/style.css changes.
 DESIGN-TOKENS.md
+
 .DS_Store
 Thumbs.db
