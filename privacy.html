@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — Stack &amp; Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Privacy Policy - Stack &amp; Studio</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -38,7 +42,7 @@
   <section class="page-hero container" style="min-height:30vh;">
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p>Last updated: [date]. Placeholder policy — replace with language reviewed by counsel before publishing.</p>
+    <p>Last updated: [date]. Placeholder policy. Replace with language reviewed by counsel before publishing.</p>
   </section>
 
   <section class="section" style="border-bottom:none;">
@@ -47,7 +51,7 @@
       <p>[Describe what you collect: contact form submissions, analytics data, cookies, etc.]</p>
 
       <h2>How We Use Information</h2>
-      <p>[Describe how submitted information is used — e.g., to respond to inquiries, send proposals, improve the site.]</p>
+      <p>[Describe how submitted information is used, for example to respond to inquiries, send proposals, improve the site.]</p>
       <ul>
         <li>To respond to contact and proposal requests</li>
         <li>To improve site performance and content</li>
@@ -58,7 +62,7 @@
       <p>[Describe any analytics tools used, e.g. Google Analytics, and how visitors can opt out.]</p>
 
       <h2>Third-Party Services</h2>
-      <p>[List any third-party processors — form handlers, hosting, email providers.]</p>
+      <p>[List any third-party processors: form handlers, hosting, email providers.]</p>
 
       <h2>Your Rights</h2>
       <p>[Describe data access/deletion rights applicable to your visitors, e.g. GDPR/CCPA as relevant.]</p>
@@ -88,7 +92,6 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
         <li>New York, NY</li>
       </ul>
     </div>

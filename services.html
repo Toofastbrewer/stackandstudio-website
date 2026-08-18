@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services — Stack &amp; Studio</title>
+<title>Services - Stack &amp; Studio</title>
 <meta name="description" content="Software development, video production, and branding & web design from Stack & Studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,7 +44,7 @@
   <section class="page-hero container">
     <span class="eyebrow">Services</span>
     <h1>Three disciplines. One accountable team.</h1>
-    <p>We don't hand your project between agencies. The people who scope your software also shoot your launch film and design your brand — so nothing gets lost in translation.</p>
+    <p>We don't hand your project between agencies. The people who scope your software also shoot your launch film and design your brand, so nothing gets lost in translation.</p>
   </section>
 
   <section class="container">
@@ -51,8 +55,8 @@
         <h2>Software Development</h2>
       </div>
       <div>
-        <p>We design, build, and ship custom software — from internal tools that save your team hours a week to full product builds ready for customers on day one.</p>
-        <p>Every engagement starts with a scoping sprint so you know exactly what's being built, when, and why — no black-box estimates.</p>
+        <p>We design, build, and ship custom software, from internal tools that save your team hours a week to full product builds ready for customers on day one.</p>
+        <p>Every engagement starts with a scoping sprint so you know exactly what's being built, when, and why. No black-box estimates.</p>
         <div class="deliverables">
           <div class="deliverable">Web &amp; mobile applications</div>
           <div class="deliverable">MVP &amp; product builds</div>
@@ -70,7 +74,7 @@
         <h2>Video Production</h2>
       </div>
       <div>
-        <p>From concept to final color, we produce video and motion content that turns your product story into something worth sharing — shot on location or built entirely in motion graphics.</p>
+        <p>From concept to final color, we produce video and motion content that turns your product story into something worth sharing. Shot on location or built entirely in motion graphics.</p>
         <p>We scope every shoot around distribution: what airs full-length, what gets cut down for social, and what becomes a 6-second teaser.</p>
         <div class="deliverables">
           <div class="deliverable">Brand &amp; launch films</div>
@@ -89,7 +93,7 @@
         <h2>Branding &amp; Web Design</h2>
       </div>
       <div>
-        <p>Identity systems and marketing sites that make the rest of your business easier to sell — built to hold up across the site, the deck, and the product itself.</p>
+        <p>Identity systems and marketing sites that make the rest of your business easier to sell, built to hold up across the site, the deck, and the product itself.</p>
         <p>We hand off full design systems, not just a logo file, so your team can keep shipping on-brand long after the engagement ends.</p>
         <div class="deliverables">
           <div class="deliverable">Identity &amp; brand systems</div>
@@ -130,7 +134,6 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
         <li>New York, NY</li>
       </ul>
     </div>

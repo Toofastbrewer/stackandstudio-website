@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Stack &amp; Studio</title>
+<title>Contact - Stack &amp; Studio</title>
 <meta name="description" content="Request a proposal or get in touch with Stack & Studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,7 +44,7 @@
   <section class="page-hero container">
     <span class="eyebrow">Contact / Request a Proposal</span>
     <h1>Tell us about the project.</h1>
-    <p>Share a few details and we'll follow up with next steps — usually within one business day.</p>
+    <p>Share a few details and we'll follow up with next steps, usually within one business day.</p>
   </section>
 
   <section class="section" style="border-bottom:none;">
@@ -50,10 +54,6 @@
         <div class="block">
           <span class="eyebrow">Email</span>
           <h3><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></h3>
-        </div>
-        <div class="block">
-          <span class="eyebrow">Phone</span>
-          <h3><a href="tel:+10000000000">(000) 000-0000</a></h3>
         </div>
         <div class="block">
           <span class="eyebrow">Studio</span>
@@ -97,8 +97,8 @@
           <select id="budget" name="budget">
             <option value="">Select a range</option>
             <option value="under-10k">Under $10k</option>
-            <option value="10-25k">$10k – $25k</option>
-            <option value="25-75k">$25k – $75k</option>
+            <option value="10-25k">$10k - $25k</option>
+            <option value="25-75k">$25k - $75k</option>
             <option value="75k-plus">$75k+</option>
           </select>
         </div>
@@ -134,7 +134,6 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
         <li>New York, NY</li>
       </ul>
     </div>

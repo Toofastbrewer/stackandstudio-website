@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work — Stack &amp; Studio</title>
+<title>Work - Stack &amp; Studio</title>
 <meta name="description" content="Software, video, and branding work from Stack & Studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -81,7 +85,7 @@
         <div class="work-card reveal" data-category="branding">
           <div class="bg grad-6"></div><div class="overlay"></div>
           <span class="tag">Branding</span>
-          <div><h3>Acme Labs Marketing Site</h3><p class="desc">Design system &amp; marketing website</p></div>
+          <div><h3>Kestrel Marketing Site</h3><p class="desc">Design system &amp; marketing website</p></div>
         </div>
       </div>
     </div>
@@ -113,7 +117,6 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
         <li>New York, NY</li>
       </ul>
     </div>

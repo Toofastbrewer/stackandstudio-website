@@ -1,77 +1,95 @@
-// Stack & Studio — shared site behavior
+/* Stack & Studio - shared site behavior
+   No scroll listeners anywhere: header state and reveals both use
+   IntersectionObserver, so nothing runs per scroll frame. */
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* Header scroll state */
-  const header = document.querySelector('.site-header');
-  const onScroll = () => {
-    if (window.scrollY > 40) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Mobile nav toggle */
+  /* ---- Header condensed state ----
+     A 1px sentinel sits at the top of the document. When it scrolls out of
+     view the header gets its border. Cheaper and smoother than listening to
+     every scroll event. */
+  const header = document.querySelector('.site-header');
+  if (header && 'IntersectionObserver' in window) {
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none;';
+    document.body.prepend(sentinel);
+
+    new IntersectionObserver(
+      ([entry]) => header.classList.toggle('scrolled', !entry.isIntersecting),
+      { threshold: 0 }
+    ).observe(sentinel);
+  }
+
+  /* ---- Mobile nav ---- */
   const toggle = document.querySelector('.nav-toggle');
   const mobileMenu = document.querySelector('.mobile-menu');
   if (toggle && mobileMenu) {
+    const setOpen = (open) => {
+      toggle.classList.toggle('open', open);
+      mobileMenu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
     toggle.addEventListener('click', () => {
-      toggle.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
+      setOpen(!toggle.classList.contains('open'));
     });
+
     mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        mobileMenu.classList.remove('open');
-      });
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    // Escape closes the menu and returns focus to the trigger.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
   }
 
-  /* Scroll reveal */
+  /* ---- Scroll reveal ----
+     Elements are always opacity:1 and only shift 16px, so if JS or the
+     observer never fires the content is still fully readable. */
   const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
           entry.target.classList.add('is-visible');
           io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-  revealEls.forEach((el) => io.observe(el));
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  }
 
-  /* Marquee: duplicate track for seamless loop */
+  /* ---- Marquee: duplicate the track so the loop is seamless ---- */
   const marquee = document.querySelector('.marquee');
-  if (marquee) {
+  if (marquee && !reduceMotion) {
     const track = marquee.querySelector('.marquee-track');
     if (track) marquee.appendChild(track.cloneNode(true));
   }
 
-  /* Work page filters */
+  /* ---- Work filters (work.html) ---- */
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('.work-card');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      workCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('hidden', !match);
+  if (filterBtns.length) {
+    const cards = document.querySelectorAll('.work-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
       });
-    });
-  });
-
-  /* Contact form (static template — no backend wired up) */
-  const form = document.querySelector('.contact-form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const note = form.querySelector('.form-note');
-      note.textContent = "Thanks — we'll be in touch within one business day.";
-      note.classList.add('show');
-      form.reset();
     });
   }
 });

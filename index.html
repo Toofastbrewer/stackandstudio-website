@@ -3,10 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stack &amp; Studio — Software &amp; Media Production</title>
-<meta name="description" content="Stack & Studio is a software and media production company building products, video, and brands for teams who refuse to blend in.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Stack &amp; Studio - Software &amp; Media Production</title>
+<meta name="description" content="Stack &amp; Studio is a software and media production company building products, video, and brands for teams who refuse to blend in.">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,36 +26,42 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Get Started</a>
+      <a href="contact.html" class="btn btn-primary">Start a project</a>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu">
     <a href="work.html">Work</a>
     <a href="services.html">Services</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Start a project</a>
   </div>
 </header>
 
 <main>
 
-  <!-- Hero -->
+  <!-- 1. Hero: asymmetric split -->
   <section class="hero container">
-    <span class="eyebrow">Software + Media Production Co.</span>
-    <h1>We engineer software. We craft media. We move people.</h1>
-    <p class="hero-sub">Stack &amp; Studio builds products, films, and brands for teams who refuse to blend in — one senior team, from first sketch to final render.</p>
-    <div class="hero-actions">
-      <a href="contact.html" class="btn btn-primary">Start a Project <span class="btn-arrow">→</span></a>
-      <a href="work.html" class="btn">See Our Work</a>
+    <div>
+      <span class="eyebrow">Software + media production co.</span>
+      <h1>We engineer software and craft media that <em>moves people</em>.</h1>
+      <p class="hero-sub">We build products, films, and brands for teams who refuse to blend in. One senior team, start to finish.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Start a project <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="work.html" class="btn">See the work</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <img src="https://picsum.photos/seed/stackstudio-production-desk/900/1125"
+           alt="Studio production desk with editing monitors and equipment"
+           width="900" height="1125" fetchpriority="high" decoding="async">
     </div>
   </section>
 
-  <!-- Marquee -->
+  <!-- 2. Marquee: signature band -->
   <div class="marquee-wrap">
-    <div class="marquee">
+    <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>Software Development</span><span class="plus">+</span>
         <span>Video Production</span><span class="plus">+</span>
@@ -59,122 +70,242 @@
     </div>
   </div>
 
-  <!-- About teaser -->
-  <section class="section">
-    <div class="container about-teaser">
-      <div class="reveal">
-        <span class="eyebrow">Who We Are</span>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:20px;">One studio. Two disciplines. Zero handoff friction.</h2>
-        <p>Stack &amp; Studio believes the best software looks as good as it works, and the best media is built on a real product story. We pair engineers and producers on every engagement, so what you launch is functional, fast, and unmistakably yours.</p>
-        <a href="about.html" class="link-underline">More About Us →</a>
-        <div class="stat-row">
-          <div class="stat"><h3>60+</h3><span>Projects Shipped</span></div>
-          <div class="stat"><h3>12</h3><span>Years Combined</span></div>
-          <div class="stat"><h3>94%</h3><span>Repeat Clients</span></div>
-        </div>
-      </div>
-      <div class="reveal grad-3" style="border-radius:2px; aspect-ratio: 4/3; border:1px solid var(--line);"></div>
-    </div>
-  </section>
-
-  <!-- Work preview -->
+  <!-- 3. Services: asymmetric numbered rows -->
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Selected Work</h2>
-        <p>A sample of the software, video, and brand work we've shipped recently.</p>
+        <span class="eyebrow">What we do</span>
+        <h2>Three disciplines, one accountable team.</h2>
+        <p>You get engineers and producers on the same engagement, so nothing gets lost in a handoff between agencies.</p>
       </div>
+
+      <div class="services-list">
+        <div class="service-row reveal">
+          <div class="service-num">01</div>
+          <div>
+            <h3>Software development</h3>
+            <p class="service-copy">Custom web apps, internal tools, and product builds. Designed, engineered, and shipped by the people who planned them.</p>
+          </div>
+          <ul class="service-tags">
+            <li>Web &amp; mobile apps</li>
+            <li>MVP builds</li>
+            <li>Internal tooling</li>
+            <li>Automation</li>
+          </ul>
+        </div>
+
+        <div class="service-row reveal">
+          <div class="service-num">02</div>
+          <div>
+            <h3>Video production</h3>
+            <p class="service-copy">Filming, editing, and motion design that turns a product story into something people actually share.</p>
+          </div>
+          <ul class="service-tags">
+            <li>Brand films</li>
+            <li>Launch video</li>
+            <li>Motion graphics</li>
+            <li>Social cutdowns</li>
+          </ul>
+        </div>
+
+        <div class="service-row reveal">
+          <div class="service-num">03</div>
+          <div>
+            <h3>Branding &amp; web design</h3>
+            <p class="service-copy">Identity systems and marketing sites that make everything else in your business easier to sell.</p>
+          </div>
+          <ul class="service-tags">
+            <li>Identity systems</li>
+            <li>Marketing sites</li>
+            <li>Design systems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Work: bento with mixed cell sizes -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Selected work</h2>
+        <p>Recent software, video, and brand projects.</p>
+      </div>
+
       <div class="work-grid">
-        <div class="work-card reveal">
-          <div class="bg grad-1"></div><div class="overlay"></div>
+        <article class="work-card is-wide reveal">
+          <div class="bg"><img src="https://picsum.photos/seed/northwind-logistics-ops/1200/760" alt="Logistics operations dashboard on a desktop display" loading="lazy" decoding="async"></div>
+          <div class="overlay"></div>
           <span class="tag">Software</span>
-          <div><h3>Northwind Ops Platform</h3><p class="desc">Internal tooling &amp; automation for logistics teams</p></div>
-        </div>
-        <div class="work-card reveal">
-          <div class="bg grad-2"></div><div class="overlay"></div>
+          <h3>Northwind Ops Platform</h3>
+          <p class="desc">Internal tooling and automation for logistics teams</p>
+        </article>
+
+        <article class="work-card is-narrow reveal">
+          <div class="bg"><img src="https://picsum.photos/seed/vertex-launch-film-set/700/900" alt="Film set lighting during a product shoot" loading="lazy" decoding="async"></div>
+          <div class="overlay"></div>
           <span class="tag">Video</span>
-          <div><h3>Vertex Launch Film</h3><p class="desc">Product launch video &amp; social cutdowns</p></div>
-        </div>
-        <div class="work-card reveal">
-          <div class="bg grad-3"></div><div class="overlay"></div>
+          <h3>Vertex Launch Film</h3>
+          <p class="desc">Launch video and social cutdowns</p>
+        </article>
+
+        <article class="work-card is-half reveal">
+          <div class="bg"><img src="https://picsum.photos/seed/orbit-brand-identity-print/900/700" alt="Printed brand identity collateral laid out on a table" loading="lazy" decoding="async"></div>
+          <div class="overlay"></div>
           <span class="tag">Branding</span>
-          <div><h3>Orbit Rebrand</h3><p class="desc">Identity system, site, and brand guidelines</p></div>
-        </div>
-        <div class="work-card reveal">
-          <div class="bg grad-4"></div><div class="overlay"></div>
+          <h3>Orbit Rebrand</h3>
+          <p class="desc">Identity system, site, and guidelines</p>
+        </article>
+
+        <article class="work-card is-half reveal">
+          <div class="bg"><img src="https://picsum.photos/seed/pixel-co-storefront-checkout/900/700" alt="Ecommerce storefront checkout on a laptop screen" loading="lazy" decoding="async"></div>
+          <div class="overlay"></div>
           <span class="tag">Software</span>
-          <div><h3>Pixel &amp; Co. Storefront</h3><p class="desc">Headless commerce build &amp; checkout redesign</p></div>
+          <h3>Pixel &amp; Co. Storefront</h3>
+          <p class="desc">Headless commerce build and checkout redesign</p>
+        </article>
+      </div>
+
+      <div style="margin-top:48px;">
+        <a href="work.html" class="btn">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Process: 4-step track -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>How a project runs</h2>
+        <p>Same four steps whether we are building software, a film, or a brand.</p>
+      </div>
+      <div class="process reveal">
+        <div class="process-step">
+          <div class="n">01</div>
+          <h3>Scope</h3>
+          <p>We pin down what you actually need, what it costs, and what it does not include.</p>
+        </div>
+        <div class="process-step">
+          <div class="n">02</div>
+          <h3>Build</h3>
+          <p>Weekly working demos. You see real progress, not status decks.</p>
+        </div>
+        <div class="process-step">
+          <div class="n">03</div>
+          <h3>Ship</h3>
+          <p>We launch it, hand over the source, and document how it works.</p>
+        </div>
+        <div class="process-step">
+          <div class="n">04</div>
+          <h3>Support</h3>
+          <p>Ongoing help if you want it. No lock-in if you do not.</p>
         </div>
       </div>
-      <div style="margin-top:48px; text-align:center;">
-        <a href="work.html" class="btn">View All Work</a>
+    </div>
+  </section>
+
+  <!-- 6. Offer band: low-commitment entry point -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="offer-band reveal">
+        <div>
+          <span class="eyebrow">No cost, no pitch</span>
+          <h2>Get a free build plan before you commit a budget.</h2>
+          <p>Tell us what you are trying to launch. We send back a written scope, a realistic timeline, and a price range. Yours to keep, even if you build it somewhere else.</p>
+          <a href="contact.html" class="btn btn-primary">Request a build plan <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="offer-points">
+          <div class="offer-point">
+            <i class="ph ph-file-text" aria-hidden="true"></i>
+            <div><strong>A written scope</strong><span>What gets built, and what does not.</span></div>
+          </div>
+          <div class="offer-point">
+            <i class="ph ph-calendar-check" aria-hidden="true"></i>
+            <div><strong>A realistic timeline</strong><span>Phased, with the risky parts flagged.</span></div>
+          </div>
+          <div class="offer-point">
+            <i class="ph ph-currency-dollar" aria-hidden="true"></i>
+            <div><strong>A price range</strong><span>Before you talk to anyone on a call.</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Services overview -->
-  <section class="section" style="padding-bottom:0;">
+  <!-- 7. Proof: quote + client marks -->
+  <section class="section" style="padding-top:0;">
     <div class="container">
-      <div class="section-head reveal">
-        <h2>What We Do</h2>
-        <p>Three disciplines, one accountable team.</p>
+      <div class="quote-block reveal">
+        <blockquote>"They shipped the platform and the launch film with one team. We stopped translating between two agencies and got six weeks back."</blockquote>
+        <div class="quote-attrib">
+          <div>
+            <div class="who">Dana Whitfield</div>
+            <div class="role">VP Operations, Northwind Logistics</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="services-grid reveal">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <h3>Software Development</h3>
-        <p>Custom web apps, internal tools, and product builds — designed, engineered, and shipped by one team.</p>
-        <ul>
-          <li>Web &amp; mobile apps</li>
-          <li>MVP &amp; product builds</li>
-          <li>Internal tooling &amp; automation</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <h3>Video Production</h3>
-        <p>Filming, editing, and motion design that turns your product story into something people share.</p>
-        <ul>
-          <li>Brand &amp; launch films</li>
-          <li>Motion graphics &amp; animation</li>
-          <li>Social &amp; ad cutdowns</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <h3>Branding &amp; Web Design</h3>
-        <p>Identity systems and marketing sites that make the rest of your business easier to sell.</p>
-        <ul>
-          <li>Identity &amp; brand systems</li>
-          <li>Marketing &amp; product sites</li>
-          <li>Design systems</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <!-- Clients -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2 style="font-size:1.6rem;">Proudly Working With</h2>
-      </div>
       <div class="clients-strip reveal">
-        <span class="client-name">Northwind</span>
-        <span class="client-name">Vertex</span>
-        <span class="client-name">Orbit</span>
-        <span class="client-name">Pixel &amp; Co.</span>
-        <span class="client-name">Handoff</span>
-        <span class="client-name">Acme Labs</span>
+        <div class="client-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 21V11l10 10V11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="client-name">Northwind</span>
+        </div>
+        <div class="client-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 11l6 10 6-10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="client-name">Vertex</span>
+        </div>
+        <div class="client-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="9" ry="4.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-30 16 16)"/></svg>
+          <span class="client-name">Orbit</span>
+        </div>
+        <div class="client-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="5" height="5" fill="currentColor"/><rect x="16" y="16" width="5" height="5" fill="currentColor"/></svg>
+          <span class="client-name">Pixel &amp; Co.</span>
+        </div>
+        <div class="client-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h10M17 12l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="client-name">Handoff</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- 8. FAQ: accordion -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Questions we get asked</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Can you do just the software, or just the video?</summary>
+          <p>Yes. Plenty of projects are one discipline only. The advantage of having both under one roof is that when you do need them together, nobody is translating between two vendors.</p>
+        </details>
+        <details>
+          <summary>What does a typical project cost?</summary>
+          <p>It depends on scope, which is exactly why we send a written price range up front instead of a number pulled off a rate card. Request a build plan and you will have one without getting on a call.</p>
+        </details>
+        <details>
+          <summary>How long does a build take?</summary>
+          <p>Most product builds run six to twelve weeks. Films are usually three to six. We phase anything longer so you see working output early rather than at the end.</p>
+        </details>
+        <details>
+          <summary>Do we own the work?</summary>
+          <p>Yes. You own the source, the footage, and the files. We hand everything over at launch with documentation, and there is no retainer required to keep using it.</p>
+        </details>
+        <details>
+          <summary>Do you work with in-house teams?</summary>
+          <p>Often. We can run a project end to end, or embed alongside your engineers and marketers and handle the parts you do not have capacity for.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Final CTA -->
   <section class="cta-band container reveal">
     <h2>Ready to build<br>something bold?</h2>
-    <a href="contact.html" class="btn btn-primary">Request a Proposal <span class="btn-arrow">→</span></a>
+    <p>Tell us what you are launching. We will come back with a plan and a number.</p>
+    <a href="contact.html" class="btn btn-primary">Start a project <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
   </section>
 
 </main>
@@ -198,12 +329,12 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
-        <li>New York, NY</li>
+        <!-- TODO: add a real phone number here, or leave it out. A placeholder number is worse than none. -->
       </ul>
     </div>
     <div class="footer-col">
       <h4>Follow</h4>
+      <!-- TODO: replace with real profile URLs before the next deploy. -->
       <ul>
         <li><a href="#">Instagram</a></li>
         <li><a href="#">LinkedIn</a></li>
@@ -212,7 +343,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Stack &amp; Studio. All rights reserved.</span>
+    <span>&copy; 2026 Stack &amp; Studio. All rights reserved.</span>
     <a href="privacy.html">Privacy Policy</a>
   </div>
 </footer>
