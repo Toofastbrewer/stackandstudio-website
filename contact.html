@@ -57,18 +57,22 @@
         </div>
         <div class="block">
           <span class="eyebrow">Studio</span>
-          <p>New York, NY<br>Available for remote &amp; on-site engagements</p>
+          <p>Oklahoma City, OK<br>Available for remote &amp; on-site engagements</p>
         </div>
       </div>
 
-      <form class="contact-form reveal">
+      <form class="contact-form reveal" id="contact-form">
         <div class="form-group">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" required>
+          <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
         <div class="form-group">
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
         </div>
         <div class="form-group">
           <label for="company">Company</label>
@@ -98,8 +102,20 @@
           <label for="message">Project Details</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </div>
+        <div class="form-group consent-group">
+          <label class="consent" for="sms_consent">
+            <input type="checkbox" id="sms_consent" name="sms_consent" value="true">
+            <span id="sms-consent-text">By checking this box, you agree to receive SMS messages from StackandStudio about your enquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span>
+          </label>
+          <p class="consent-links">Optional &mdash; you can send your request without ticking it. See our <a href="privacy.html" class="link-underline">Privacy Policy</a> and <a href="terms.html" class="link-underline">SMS Terms &amp; Conditions</a>.</p>
+        </div>
+        <!-- Spam trap: hidden from people and screen readers, filled only by bots. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="ls_hp_url">Leave this field empty</label>
+          <input type="text" id="ls_hp_url" name="ls_hp_url" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="btn btn-primary">Send Request <span class="btn-arrow">→</span></button>
-        <p class="form-note"></p>
+        <p class="form-note" role="status" aria-live="polite"></p>
       </form>
 
     </div>
@@ -126,16 +142,17 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:hello@stackandstudio.com">hello@stackandstudio.com</a></li>
-        <li>New York, NY</li>
+        <li>Oklahoma City, OK</li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 Stack &amp; Studio. All rights reserved.</span>
-    <a href="privacy.html">Privacy Policy</a>
+    <span class="footer-legal"><a href="privacy.html">Privacy Policy</a> <a href="terms.html">SMS Terms</a></span>
   </div>
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/contact-form.js"></script>
 </body>
 </html>

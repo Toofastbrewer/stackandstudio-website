@@ -429,6 +429,7 @@ h1, h2, h3, h4 {
   font-size: 13px; color: var(--muted);
 }
 .footer-bottom a:hover { color: var(--accent); }
+.footer-legal { display: inline-flex; gap: 20px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
@@ -509,6 +510,25 @@ h1, h2, h3, h4 {
 .form-group textarea { min-height: 140px; resize: vertical; }
 .form-note { margin-top: var(--step-2); color: var(--muted); font-size: 14px; display: none; }
 .form-note.show { display: block; color: var(--accent); }
+.form-note.show.error { color: var(--fg); }
+
+/* SMS consent: an ordinary sentence, not a field label, so it drops the
+   uppercase label styling and the full-width input styling. */
+.form-group .consent {
+  display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 14px; font-weight: 400; letter-spacing: normal; text-transform: none;
+  line-height: 1.55; color: var(--muted-strong);
+}
+.form-group .consent input[type="checkbox"] {
+  width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; padding: 0;
+  accent-color: var(--accent); cursor: pointer;
+}
+.consent-links { font-size: 13px; color: var(--muted); padding-left: 30px; }
+.consent-links a { color: var(--muted-strong); }
+
+/* Spam trap, positioned off-screen rather than display:none. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* services detail */
 .service-detail {
