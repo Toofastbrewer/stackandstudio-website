@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Private walkthrough videos for the businesses we email. Linked only from those emails:
+     kept out of the menu and out of search. The video id lives in the #fragment, so it never
+     reaches a server log; the page only ever plays from our own storage bucket. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Your video walkthrough - Stack &amp; Studio</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- two separate requests on purpose: fontshare returns a stray extra family
+     when clash-display is asked for weight 600 in a combined query -->
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  [hidden] { display: none !important; }
+  .watch { max-width: 720px; padding-top: 56px; padding-bottom: var(--step-5); }
+  .watch h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 12px; }
+  .watch-lede { color: var(--muted); margin: 0 0 var(--step-3); }
+  .player { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .player video { display: block; width: 100%; height: 100%; background: #000; }
+  .player-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: var(--step-3); text-align: center; color: var(--muted-strong); }
+  .watch-ask { margin-top: var(--step-4); }
+  .watch-ask h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 8px; }
+  .watch-ask p { color: var(--muted-strong); margin: 0 0 var(--step-2); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">Stack<span>&amp;</span>Studio</a>
+  </div>
+</header>
+
+<main class="container watch">
+  <span class="eyebrow">Your video walkthrough</span>
+  <h1>A quick look at your Google listing</h1>
+  <p class="watch-lede">Recorded for you by Micah at Stack &amp; Studio. About a minute, with captions.</p>
+
+  <div class="player">
+    <video id="video" controls playsinline preload="metadata" hidden aria-label="Video walkthrough of your Google listing"></video>
+    <p id="video-missing" class="player-msg" hidden>This link looks incomplete. Reply to my email or call (405) 814-1320 and I'll send it again.</p>
+  </div>
+
+  <section class="watch-ask">
+    <h2>Want me to set it up?</h2>
+    <p>Reply to my email, or call (405) 814-1320.</p>
+    <a href="tel:+14058141320" class="btn btn-primary">Call (405) 814-1320</a>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="footer-bottom">
+    <span>© 2026 Stack &amp; Studio. All rights reserved.</span>
+    <span class="footer-legal"><a href="privacy.html">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var id = location.hash.slice(1).toLowerCase();
+  var video = document.getElementById("video");
+  var missing = document.getElementById("video-missing");
+  function show(ok) { video.hidden = !ok; missing.hidden = ok; }
+  window.addEventListener("hashchange", function () { location.reload(); });  // a new id means a new video
+  // Only a v4 UUID is accepted, so the link can't point the player anywhere else.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) return show(false);
+  function src(ext) {
+    return "https://firebasestorage.googleapis.com/v0/b/crm-template-c2c37.firebasestorage.app/o/watch%2F"
+      + id + "." + ext + "?alt=media&token=" + id;
+  }
+  video.addEventListener("error", function () { show(false); });
+  video.poster = src("jpg");
+  video.src = src("mp4");
+  show(true);
+})();
+</script>
+</body>
+</html>
